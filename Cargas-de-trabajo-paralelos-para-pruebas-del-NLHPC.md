@@ -1,5 +1,3 @@
-# Cargas de trabajo paralelos para pruebas del NLHPC
-
 > **TL;DR:** el scope del proyecto es un programa con varios scripts Python y R, corriendo distribuidamente en un cluster similar al del NLHPC. 
 
 En un proximo proyecto del laboratorio recibiremos una _interesante_ cantidad de datos. Aproximadamente 40,000 datasets en un _span_ de varios años. 
