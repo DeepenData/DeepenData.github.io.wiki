@@ -25,9 +25,7 @@ Luego, se encarga de ejecutar las multiples instancias de un programa paralelo e
 	- **sprio** da información sobre los factores que afectan la prioridad de un trabajo. Basicamente, nos explica porque nuestro trabajo se ejecutara en 5 semanas. 
 
 Existen más herramientas para administradores de sistemas, que tienen que ver con las cuentas, uso, y basicamente lo que pagan los usuarios. 
-De momento omito esto, porque 
-1. No es mi trabajo
-2. Los clusters en AWS son de uso exclusivo, no compartido entre varios usuarios
+De momento omito esto, porque los clusters en AWS son de uso exclusivo, no compartido entre varios usuarios. Simplemente se crean más clusters. 
 
 ## Contras
 
