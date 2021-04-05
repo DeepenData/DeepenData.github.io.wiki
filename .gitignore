@@ -1,0 +1,9 @@
+# Ignora archivos de Caché de Obsidian
+.obsidian/**
+
+# Ignora archivos temporales
+**/tmp.**
+
+# En sistemas UNIX
+.trash/
+.DS_store
