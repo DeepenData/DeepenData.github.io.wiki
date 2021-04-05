@@ -4,11 +4,11 @@ Los avances en la obtención de datos biológicos asociados a genes , proteínas
 # Indice del curso
 
 1. Herramientas computacionales y programación para bioinformática
-    1. Introducción a conceptos generales, ejemplos de casos y nociones de lenguajes de programación
+    1. [[01-Herramientas-computacionales]]
         - Interacción con terminales
         - Conceptos generales sobre lenguajes de programación e IDEs
         - R y RStudio
-    2. Creación e importación de estructuras de datos
+    2. [[02-Estructuras-datos | Creación e importación de estructuras de datos]]
         - Importación desde distintos formatos
         - Formatos comunes: Excel, CSV y TSV, descargas
         - Estructuras tipicas de DataScience
