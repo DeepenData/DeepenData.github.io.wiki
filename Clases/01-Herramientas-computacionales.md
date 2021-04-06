@@ -114,23 +114,50 @@ cat script.r     # Explorando el script
 
 ## Conceptos generales sobre lenguajes de programación e IDEs
 
-- **Lenguajes de programacion interpretados:** 
-- **Lenguaje de programacion compilados:** 
-- **Lenguaje maquina:**
+### Tipos de lenguajes de programacion
+
+- **Lenguajes de programacion interpretados:** son lenguajes en que cada linea es compilada e interpretada en evaluacion, dentro del llamado _Read-Eval-Print-Loop_ (REPL). Esto premite que sean interactivos, dado que cada instruccion devuelve una respuesta inmediata, agilizando significativamente el desarrollo de programas. 
+  - Python, R, etc.
+- **Lenguaje de programacion compilados:** a diferencia de un lenguaje interpretado, este es compilado en su totalidad previa ejecucion del programa. Por esto, tienden a ser significativamente mas rapidos en ejecucion, a costa del tiempo de compilacion.  
+  - C, C++, Fortran, Julia, etc.
+- **Lenguaje maquina:** representan el nivel más bajo al que el compilador traduce las instrucciones, el denominado codigo binario que opera fisicamente en el procesador. 
+
+De cierta forma, la brecha entre lenguajes compilados se hace borrosa al considerar que una gran parte de las librerias que usamos en lenguajes interpretados son implementaciones escritas en C/C++, Fotran, u otros lenguajes compilados (ej. la libreria NumPy en Python); 
+y ademas es posible usar compiladores _just-in-time_ (JIT) para funciones de codigo interpretado (ej. Numba en Python, JIT en R). 
 
 > **Lenguaje de marcado:** _JSON_, _LaTeX_, _Markdown_ son lenguajes que permiten especificar estructuras de documentos. 
 
+Existen formatos hibridos, como RMD, que incluyen la sintaxis de marcado de Markdown junto a la posibilidad de ejecutar codigo en R. 
 
-Existen formatos hibridos, como RMD, que incluyen las herramientas de marcado de Markdown junto a la posibilidad de ejecutar codigo en R. 
+Cabe mencionar que el lenguaje de las SHELL puede ser considerado como un lenguaje interpretado, dado que ejecuta instrucciones de forma lineal aunque comunmente estas son llamar a programas ya compilados. 
+
+### Integrated Development Environment
+
+Un IDE es comunmente una aplicacion con una interfaz 
+
+
+- **R Studio** fue originalmente creado para trabajar con R, pero actualmente es capaz de trabajar con multiples otros lenguajes como Python o BASH script directamente, apuntando a ser un entorno completo para datascience. 
+
+- **VS Code** es originalmente un editor de texto, pero cuenta con extensiones que facilmente lo convierten en un IDE poliglota para trabajar con R, Python, C, Julia, y casi cualquier lenguaje existente. 
+  - Permite trabajar interactivamente con codigo R y Python
+  - La extension LiveShare permite trabajar con colaboradores en tiempo real, _a la_ Google Docs
+  - La extension Remotes-SSH permite conectarlo a un entorno en otra maquina fisica, lo cual es util para trabajar en sistemas como un cluster HPC
+
+- **Jupyter** 
+  es un entorno para trabajar con _cuadernos_, originalmente en Python pero ahora con multiples interpretes como R o Julia. 
+  Dado que corre en un servidor y presenta una interfaz web, es comunmente usado conectado a un backend mas potente que el computador del usuario. 
+  Se puede usar en Google Colab. La version mas moderna es Jupyter Lab, que incluye funciones como multiples pestanas, terminales, etc.  
+  - Los cuadernos son faciles de usar, pero el codigo subyacente es un hibrido de Python y JSON para cada celda. 
+    Esto los hace mucho mas propensos a errores de replicabilidad, dado que un cambio en una celda NO afecta a las otras a menos que estas se corran de nuevo o se reinicie el Kernel. 
+    Aparte, sin Jupyter para mostrar los archivos, es complicado leer el codigo JSON y entender que hace el programa. 
 
 # Introducción a R y cuadernos
 
-[R]() es un lenguaje de programación orientado a estadistica y computación numerica, 
+[R]() es un lenguaje de programación orientado a estadistica y computación numerica, ...
 
 ## Formato de R notebooks
 
-La sintaxis de R permite que el codigo sea legible para personas, y es posible añadir comentarios explicativos como *# comentario*. 
-En general, estos comentarios solo son un nombre más explicativo, o una explicación de que hace determinada linea. 
+La sintaxis de R permite que el codigo sea legible para personas, y es posible añadir comentarios explicativos como `# comentario`. 
 
 Los cuadernos con extensión _.Rmd_ permiten tomar notas más largas, y aplicar formato como utilizando sintaxis [Markdown](https://www.markdownguide.org/basic-syntax), con algunas modificaciones.
 
@@ -145,7 +172,7 @@ Podemos añadir _#_ al inicio de una linea para marcarla como titulo, sub-titulo
 ## Trabajando con chunks
 
 Los cuadernos seccionan el codigo en **chunks**, o secciones cortas de codigo.
-Podemos darles nombre de forma _```{r NOMBRE DEL CHUNK}_. 
+Podemos darles nombre de forma `` ```{r NOMBRE DEL CHUNK}``
 
 Estas secciones luego pueden ejecutarse cada una como su propio script, accediendo a variables dejadas por las otras secciones. 
 
